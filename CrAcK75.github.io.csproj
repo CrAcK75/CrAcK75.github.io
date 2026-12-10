@@ -1,0 +1,21 @@
+<!--
+  Content-only project: it builds nothing and exists so Visual Studio shows
+  every file of the GitHub Pages site in Solution Explorer (new files included).
+-->
+<Project Sdk="Microsoft.Build.NoTargets/3.7.134">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>Static GitHub Pages site hosting the Kodi add-on repositories.</Description>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="**\*" Exclude=".git\**;.vs\**;bin\**;obj\**;*.slnx;*.csproj;*.user" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="repo\" />
+  </ItemGroup>
+
+</Project>
