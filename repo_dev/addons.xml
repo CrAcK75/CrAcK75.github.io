@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <addons>
   <addon id="plugin.video.wltv"
-         name="World Live TV"
-         version="2.0.0~beta1"
+         name="World Live TV 2"
+         version="2.0.0~beta2"
          provider-name="WLTV Group">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -47,6 +47,9 @@
       </assets>
 
       <news>
+  v2.0.0~beta2
+  - Addon name World Live TV 2, to tell it apart from the 1.x addon
+
   v2.0.0~beta1
   - New addon id plugin.video.wltv (was plugin.video.wltvhelper), new data folder
   - Requires Kodi 21 Omega or later, Kodi 22 Piers supported
