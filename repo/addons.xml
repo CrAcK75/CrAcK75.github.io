@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<addons>
+  <addon id="repository.crack75" name="CrAcK75 Repository" version="1.0.0" provider-name="CrAcK75">
+    <extension point="xbmc.addon.repository" name="CrAcK75 Repository">
+      <!-- XPlayer -->
+      <dir>
+        <info compressed="false">https://CrAcK75.github.io/repo/addons.xml</info>
+        <checksum>https://CrAcK75.github.io/repo/addons.xml.md5</checksum>
+        <datadir zip="true">https://CrAcK75.github.io/repo/</datadir>
+        <hashes>true</hashes>
+      </dir>
+      <!-- World Live TV 2: Kodi looks for a dependency only in the repository of the addon that needs it.
+           The capitals of the address are on purpose: see REPOSITORY_SITE_URL in tools/publish_addon.py -->
+      <dir>
+        <info compressed="false">https://WorldLiveTV.github.io/repo/addons.xml</info>
+        <checksum>https://WorldLiveTV.github.io/repo/addons.xml.md5</checksum>
+        <datadir zip="true">https://WorldLiveTV.github.io/repo/</datadir>
+        <hashes>true</hashes>
+      </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <platform>all</platform>
+      <summary lang="it_IT">Repository delle versioni stabili di XPlayer</summary>
+      <description lang="it_IT">Installa e aggiorna le versioni stabili di XPlayer e gli add-on stabili di World Live TV.</description>
+      <summary lang="en_GB">Repository of the stable versions of XPlayer</summary>
+      <description lang="en_GB">Installs and updates the stable versions of XPlayer and the stable add-ons of World Live TV.</description>
+      <assets>
+        <icon>icon.png</icon>
+      </assets>
+      <license>GPL-3.0-or-later</license>
+    </extension>
+  </addon>
+</addons>
