@@ -51,12 +51,15 @@ def render(root: Path, template: str, channel: str) -> str:
     except (ElementTree.ParseError, KeyError) as error:
         raise RenderError(f"{channel}/addons.xml cannot be read: {error}") from error
     repository = addons.get(CHANNELS[channel])
-    if repository is None:
-        raise RenderError(f"{channel}/addons.xml does not have {CHANNELS[channel]}")
+    if repository is None or not {"name", "version"} <= repository.keys():
+        raise RenderError(f"{channel}/addons.xml does not have {CHANNELS[channel]} with its name and version")
     zip_name = f"{CHANNELS[channel]}-{repository['version']}.zip"
     if not run_git(root, "ls-tree", "HEAD", f"{channel}/{zip_name}"):
         raise RenderError(f"{channel}/{zip_name} is not committed")
 
+    unknown = sorted({part[1] for part in PAGE_PART.finditer(template)} - {*CHANNELS, "published", "unpublished"})
+    if unknown:
+        raise RenderError(f"Unknown conditions: {', '.join(unknown)}")
     conditions = {channel, "published" if ADDON_ID in addons else "unpublished"}
     page = PAGE_PART.sub(lambda part: part[2] if part[1] in conditions else "", template)
     if "<!-- only " in page or "<!-- end " in page:

@@ -134,8 +134,12 @@ class RenderIndexesTests(unittest.TestCase):
         (self.root / "repo_dev" / ZIPS["repo_dev"]).unlink()
         self.commit()
         self.assert_stops("repo_dev/repository.crack75.dev-1.0.0.zip is not committed")
-        for content, message in (("<addons/>", "does not have repository.crack75.dev"), ("<addons>", "cannot be read")):
-            with self.subTest(message):
+        for content, message in (
+            ("<addons/>", "does not have repository.crack75.dev"),
+            ('<addons><addon id="repository.crack75.dev" version="1.0.0"/></addons>', "with its name and version"),
+            ("<addons>", "cannot be read"),
+        ):
+            with self.subTest(content):
                 self.write("repo_dev/addons.xml", content)
                 self.commit()
                 self.assert_stops(message)
@@ -150,6 +154,7 @@ class RenderIndexesTests(unittest.TestCase):
             ("@REPOSITORY_ZIP@ @COLOR@", "Unknown placeholders: COLOR"),
             ("no zip", "does not use @REPOSITORY_ZIP@"),
             ("<!-- only repo -->\n@REPOSITORY_ZIP@\n", "only one of the comments"),
+            ("@REPOSITORY_ZIP@\n<!-- only stable -->\n<!-- end stable -->\n", "Unknown conditions: stable"),
             (None, "index.template"),
         ):
             with self.subTest(message):
