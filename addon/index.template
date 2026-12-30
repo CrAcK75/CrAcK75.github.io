@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+  Page of both channels. Kodi reads it as a directory listing (HTTP file source): it sees only the anchors whose text is
+  identical to their href, with the href as only attribute, inside a table row. They must be the repository zip,
+  addons.xml and addons.xml.md5: after reading the page, Kodi takes for missing every other file of this folder, and a
+  repository just installed from here could not be opened. Never write an anchor tag in comments: Kodi parses them too.
+  tools/render_indexes.py replaces the placeholders between @ signs and keeps the parts between the "only" and "end"
+  comments when their condition is true: repo, repo_dev, published (the channel has XPlayer) or unpublished.
+  The menu links the presentation of each addon, one page for both channels: add an entry for each new addon.
+-->
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- only repo -->
+  <title>CrAcK75 Repository - versioni stabili</title>
+  <!-- end repo -->
+  <!-- only repo_dev -->
+  <title>CrAcK75 Repository - versioni beta</title>
+  <!-- end repo_dev -->
+  <style>
+    body { margin: 0 auto; max-width: 46rem; padding: 2rem 1rem; background: #0a0a0a; color: #f2f2f2; font: 1rem/1.6 "Segoe UI", system-ui, sans-serif; }
+    a { color: #ffe14d; font-weight: 600; overflow-wrap: anywhere; }
+    h2 { margin-top: 2rem; font-size: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .6rem .5rem; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
+    code { background: #222; padding: .1rem .4rem; overflow-wrap: anywhere; }
+    nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid #333; }
+    .note { border-left: 4px solid #f5b400; background: #161616; padding: .6rem 1rem; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Add-on">
+    <span>Add-on:</span>
+    <a href="../addon/xplayer.html">XPlayer</a>
+  </nav>
+  <!-- only repo -->
+  <h1>CrAcK75 Repository - versioni stabili</h1>
+  <p>Per provare le novità in anticipo ci sono le <a href="../repo_dev/">versioni beta</a>.</p>
+  <!-- end repo -->
+  <!-- only repo_dev -->
+  <h1>CrAcK75 Repository - versioni beta</h1>
+  <p class="note">Le beta possono contenere errori. Per l'uso di tutti i giorni ci sono le <a href="../repo/">versioni stabili</a>.</p>
+  <!-- end repo_dev -->
+  <p>Il repository installa in Kodi gli add-on di CrAcK75 e li tiene aggiornati.</p>
+
+  <h2>File</h2>
+  <table>
+    <tr><th>File</th><th>Contenuto</th></tr>
+    <tr><td><a href="@REPOSITORY_ZIP@">@REPOSITORY_ZIP@</a></td><td>@REPOSITORY_NAME@</td></tr>
+  </table>
+  <!-- only unpublished -->
+  <p class="note">XPlayer non ha ancora una versione in questo canale. Il repository si può già installare: la mostrerà quando ci sarà.</p>
+  <!-- end unpublished -->
+
+  <h2>Installazione in Kodi</h2>
+  <ol>
+    <li>In Impostazioni, Sistema, Add-on attiva "Sorgenti sconosciute".</li>
+    <li>In Impostazioni, Gestore file, "Aggiungi sorgente" scrivi <code>https://crack75.github.io/@CHANNEL@/</code></li>
+    <li>In Add-on, "Installa da file zip" apri la sorgente e scegli il file del repository.</li>
+    <!-- only repo_dev -->
+    <li>Se World Live TV 2 non è ancora installato, in Impostazioni, Sistema, Add-on, "Aggiorna add-on ufficiali da" scegli "Qualsiasi repository": gli serve la beta di YouTube, che Kodi altrimenti cerca solo nel suo repository.</li>
+    <!-- end repo_dev -->
+    <li>In Add-on, "Installa da repository", "@REPOSITORY_NAME@", scegli l'add-on.</li>
+  </ol>
+  <p>Chi scarica il file dal browser lo copia sul dispositivo e lo sceglie da "Installa da file zip".</p>
+
+  <!-- only repo_dev -->
+  <h2>Passare alle versioni stabili</h2>
+  <p>Kodi aggiorna un add-on solo dal repository da cui è stato installato: chi usa le beta non riceve le stabili. Quando un add-on ha una versione stabile, per cambiare:</p>
+  <ol>
+    <li>installa CrAcK75 Repository dalla pagina delle <a href="../repo/">versioni stabili</a>;</li>
+    <li>in Add-on, "I miei add-on" apri l'add-on, premi "Versioni" e scegli quella di CrAcK75 Repository.</li>
+  </ol>
+  <p>Da quel momento gli aggiornamenti arrivano dalle stabili. Dati e impostazioni restano.</p>
+  <!-- end repo_dev -->
+
+  <h2>File letti da Kodi</h2>
+  <table>
+    <tr><td><a href="addons.xml">addons.xml</a></td></tr>
+    <tr><td><a href="addons.xml.md5">addons.xml.md5</a></td></tr>
+  </table>
+</body>
+</html>

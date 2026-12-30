@@ -2,3 +2,6 @@
 bin/
 obj/
 *.user
+__pycache__/
+# Preview of the index pages (tools/render_indexes.py --preview)
+/preview/
