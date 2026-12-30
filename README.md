@@ -50,23 +50,8 @@ Il comando crea la cartella `preview/`, ignorata da git: si apre `preview\repo_d
 py -m unittest discover -s tests
 ```
 
-## Due copie locali
+## Pubblicare XPlayer
 
-| Copia | Uso | `repo/` e `repo_dev/` |
-|---|---|---|
-| `CrAcK75.github.io` | modificare il sito | escluse con lo sparse checkout |
-| `CrAcK75.github.io.publish` | solo pubblicare XPlayer, con Plugin Publisher | presenti: lo strumento legge i file già pubblicati |
+Plugin Publisher copia i pacchetti in questa copia locale; commit e push si fanno a mano da qui. Lo strumento legge i file già pubblicati: `repo/` e `repo_dev/` devono esserci, quindi qui non si attiva lo sparse checkout.
 
-La copia per pubblicare si crea una volta sola, accanto a questa:
-
-```powershell
-git clone https://github.com/CrAcK75/CrAcK75.github.io ..\CrAcK75.github.io.publish
-```
-
-Lo sparse checkout si attiva in questa copia, in PowerShell: Git Bash altera i percorsi e non esclude nulla. `git sparse-checkout disable` riporta le due cartelle.
-
-```powershell
-git sparse-checkout set --no-cone '/*' '!/repo/' '!/repo_dev/'
-```
-
-**Prima di ogni pubblicazione** va eseguito `git pull` nella copia per pubblicare: la Action e le modifiche al sito aggiungono commit che lì mancano. Dopo la pubblicazione, commit e push si fanno da quella copia.
+**Prima di ogni pubblicazione** va eseguito `git pull`: la Action aggiunge commit che qui mancano.
