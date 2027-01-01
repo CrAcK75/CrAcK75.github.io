@@ -1,8 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <addons>
+  <!-- Copyright (C) 2026 CrAcK75 -->
   <addon id="plugin.video.xplayer"
          name="XPlayer"
-         version="1.0.0~beta4"
+         version="1.0.0~beta5"
          provider-name="CrAcK75">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -28,6 +29,9 @@
         <screenshot>resources/images/screen3.png</screenshot>
       </assets>
       <news>
+  v1.0.0~beta5
+  - Fixes and improvements
+
   v1.0.0~beta4
   - Fixes and improvements
 
