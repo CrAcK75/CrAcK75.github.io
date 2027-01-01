@@ -8,8 +8,8 @@ Il sito <https://crack75.github.io>, pubblicato da GitHub Pages dal ramo `main`.
 |---|---|---|
 | `index.html` | home del sito | a mano |
 | `addon/` | presentazione di XPlayer (`xplayer.html`), le sue immagini (`images/`) e il modello delle pagine dei due repository (`index.template`) | a mano |
-| `repo/` | canale stabile | pacchetti e `addons.xml`: lo strumento di pubblicazione di XPlayer; `index.html` e `xplayer.html`: la Action |
-| `repo_dev/` | canale beta | pacchetti e `addons.xml`: lo strumento di pubblicazione di XPlayer; `index.html`: la Action |
+| `repo/` | canale stabile | pacchetti e `addons.xml`: la Action di pubblicazione di XPlayer; `index.html` e `xplayer.html`: la Action di questo sito |
+| `repo_dev/` | canale beta | pacchetti e `addons.xml`: la Action di pubblicazione di XPlayer; `index.html`: la Action di questo sito |
 | `tools/render_indexes.py` | crea le pagine dei due repository dal modello (Python 3.8 o successivo, nessun pacchetto da installare) | a mano |
 | `tests/` | test dello script e della presentazione | a mano |
 
@@ -52,6 +52,20 @@ py -m unittest discover -s tests
 
 ## Pubblicare XPlayer
 
-Plugin Publisher copia i pacchetti in questa copia locale; commit e push si fanno a mano da qui. Lo strumento legge i file già pubblicati: `repo/` e `repo_dev/` devono esserci, quindi qui non si attiva lo sparse checkout.
+Si pubblica dal repository di XPlayer, con il push di un tag `v*`: la sua Action scrive pacchetti e `addons.xml` in `repo/` o `repo_dev/` e ne fa il push qui. Il cambio di `addons.xml` avvia poi la Action delle pagine. Per scrivere nel sito usa una deploy key con *Allow write access*, tra le *Deploy keys* di questo repository.
 
-**Prima di ogni pubblicazione** va eseguito `git pull`: la Action aggiunge commit che qui mancano.
+## Copia locale senza i due repository
+
+Lo sparse checkout toglie `repo/` e `repo_dev/` dal PC senza toglierle dal repository: commit, pull e push funzionano come prima. Il comando si lancia in PowerShell: Git Bash altera i percorsi e non esclude nulla.
+
+```powershell
+git sparse-checkout set --no-cone '/*' '!/repo/' '!/repo_dev/'
+```
+
+Per riportarle sul PC:
+
+```powershell
+git sparse-checkout disable
+```
+
+Prima di un push va eseguito `git pull`: le due Action aggiungono commit che qui mancano.
