@@ -4,9 +4,9 @@
   identical to their href, with the href as only attribute, inside a table row. They must be the repository zip,
   addons.xml and addons.xml.md5: after reading the page, Kodi takes for missing every other file of this folder, and a
   repository just installed from here could not be opened. Never write an anchor tag in comments: Kodi parses them too.
-  tools/publish_addon.py replaces the placeholders between @ signs and keeps the parts between the "only" and "end"
+  tools/render_indexes.py replaces the placeholders between @ signs and keeps the parts between the "only" and "end"
   comments when their condition is true: repo, repo_dev, published (the channel has XPlayer) or unpublished.
-  The menu links the presentation of each addon, one page for both channels in repo/: add an entry for each new addon.
+  The menu links the presentation of each addon, one page for both channels: add an entry for each new addon.
 -->
 <html lang="it">
 <head>
@@ -27,7 +27,7 @@
 <body>
   <nav aria-label="Add-on">
     <span>Add-on:</span>
-    <a href="../repo/xplayer.html">XPlayer</a>
+    <a href="../addon/xplayer.html">XPlayer</a>
   </nav>
   <h1>CrAcK75 Repository - versioni stabili</h1>
   <p>Per provare le novità in anticipo ci sono le <a href="../repo_dev/">versioni beta</a>.</p>
@@ -42,12 +42,12 @@
 
   <h2>Installazione in Kodi</h2>
   <ol>
-    <li>In Impostazioni, Sistema, Add-on attiva "Origini sconosciute".</li>
-    <li>In Impostazioni, File manager, "Aggiungi sorgente" scrivi <code>https://crack75.github.io/repo/</code></li>
-    <li>In Add-on, "Installa da un file zip" apri la sorgente e scegli il file del repository.</li>
+    <li>In Impostazioni, Sistema, Add-on attiva "Sorgenti sconosciute".</li>
+    <li>In Impostazioni, Gestore file, "Aggiungi sorgente" scrivi <code>https://crack75.github.io/repo/</code></li>
+    <li>In Add-on, "Installa da file zip" apri la sorgente e scegli il file del repository.</li>
     <li>In Add-on, "Installa da repository", "CrAcK75 Repository", scegli l'add-on.</li>
   </ol>
-  <p>Chi scarica il file dal browser lo copia sul dispositivo e lo sceglie da "Installa da un file zip".</p>
+  <p>Chi scarica il file dal browser lo copia sul dispositivo e lo sceglie da "Installa da file zip".</p>
 
 
   <h2>File letti da Kodi</h2>
