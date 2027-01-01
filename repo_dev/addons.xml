@@ -2,7 +2,7 @@
 <addons>
   <addon id="plugin.video.xplayer"
          name="XPlayer"
-         version="1.0.0~beta2"
+         version="1.0.0~beta4"
          provider-name="CrAcK75">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -28,6 +28,12 @@
         <screenshot>resources/images/screen3.png</screenshot>
       </assets>
       <news>
+  v1.0.0~beta4
+  - Fixes and improvements
+
+  v1.0.0~beta3
+  - Fixes and improvements
+
   v1.0.0~beta2
   - Fixes and improvements
 
