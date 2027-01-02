@@ -1,9 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <addons>
   <!-- Copyright (C) 2026 CrAcK75 -->
+  <!-- Copyright (C) 2026 CrAcK75 -->
   <addon id="plugin.video.xplayer"
          name="XPlayer"
-         version="1.0.0~beta5"
+         version="1.0.0~beta6"
          provider-name="CrAcK75">
     <requires>
       <import addon="xbmc.python" version="3.0.1"/>
@@ -29,6 +30,11 @@
         <screenshot>resources/images/screen3.png</screenshot>
       </assets>
       <news>
+  v1.0.0~beta6
+  - Xtream panels: optional DNS servers, used to read the catalogue and to play channels, films and episodes
+  - Xtream panels: a video that does not start is tried again, from 1 to 5 times, and can be cancelled
+  - Lists sent by WLTV Ext: DNS servers and start attempts are saved with the source
+
   v1.0.0~beta5
   - Fixes and improvements
 
